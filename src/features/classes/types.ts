@@ -105,3 +105,25 @@ export type CreateClassSchedulePayload = {
   location?: string | null;
   notes?: string | null;
 };
+
+export type UpdateClassSchedulePayload = {
+  subject_id?: string | null;
+  teacher_id?: string;
+  slot_id?: string | null;
+  day_of_week?: string;
+  start_time?: string | null;
+  end_time?: string | null;
+  location?: string | null;
+  notes?: string | null;
+  is_active?: boolean;
+};
+
+export type ClassScheduleListParams = {
+  page?: number;
+  page_size?: number;
+  class_id?: string;
+  teacher_id?: string;
+  subject_id?: string;
+  day_of_week?: string;
+  dormitory_id?: string;
+};

@@ -312,8 +312,8 @@ Audit Logs
 - `PUT /api/class-schedules/:id`
 - `DELETE /api/class-schedules/:id`
 
--**Pages**:
-- [ ] Schedule list (calendar/table view)
+**Pages**:
+- [x] Schedule list (calendar/table view)
 - [x] Schedule form drawer
   - class_id, subject_id, teacher_id
   - schedule_slot_id or manual time
@@ -322,8 +322,8 @@ Audit Logs
   - room, notes
 
 **View Options**:
-- [ ] Weekly calendar grid
-- [ ] Table view with filters
+- [x] Weekly calendar grid
+- [x] Table view with filters
 - [ ] Conflict detection
 
 ### 3.4 Schedule Slots (Reusable Templates)
@@ -334,14 +334,14 @@ Audit Logs
 - `DELETE /api/schedule-slots/:id`
 
 **Tasks**:
-- [ ] Slot list per dormitory
+- [x] Slot list per dormitory
 - [ ] Slot form modal
   - dormitory_id, name
   - start_time, end_time
-  - days (multi-select)
+  - slot_number
   - is_active
 - [ ] Overlap detection
-- [ ] Impact preview on edit
+- [ ] Impact preview on edit (show schedules using slot)
 
 **Deliverables**:
 - Complete academic hierarchy
@@ -639,10 +639,12 @@ Audit Logs
 - `DELETE /api/users/:id`
 
 **Pages**:
-- [ ] User list
-- [ ] User detail
-- [ ] User form
-- [ ] Password reset
+- [x] User list
+- [x] User detail
+- [x] User form (create/edit)
+- [x] Password reset
+- [x] Activate/Deactivate action
+- [x] Assign dormitory
 
 ### 10.2 Role & Permission Management
 **Endpoints**:
@@ -651,20 +653,23 @@ Audit Logs
 - Role-permission assignment endpoints
 
 **Pages**:
-- [ ] Role list
-- [ ] Role detail with permissions
-- [ ] Permission matrix
-- [ ] Role assignment
+- [x] Role list
+- [x] Role detail with permissions
+- [x] Role form (create/edit)
+- [x] Permission list/matrix
+- [x] Permission assignment (checkbox matrix)
+- [x] Activate/Deactivate role action
 
 ### 10.3 Audit Logs
 **Endpoint**: `GET /api/audit-logs`
 
 **Pages**:
-- [ ] Audit log list
-  - Filter by user, action, resource, date
-  - Search
-- [ ] Timeline view
-- [ ] Export logs
+- [x] Audit log list
+  - [x] Filter by user, action, resource, date
+  - [x] Search
+  - [x] Pagination
+- [ ] Timeline view (optional)
+- [ ] Export logs (optional)
 
 **Deliverables**:
 - User administration
