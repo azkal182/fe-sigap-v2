@@ -1,10 +1,10 @@
 import { apiClient } from "@/lib/api/client";
-import type { AuditLog, AuditLogListParams, PaginatedResponse } from "../types";
+import type { AuditLog, AuditLogListParams, AuditLogListResponse } from "../types";
 
 export const getAuditLogs = async (
   params?: AuditLogListParams,
-): Promise<PaginatedResponse<AuditLog>> => {
-  const response = await apiClient.get<PaginatedResponse<AuditLog>>("/audit-logs", { params });
+): Promise<AuditLogListResponse> => {
+  const response = await apiClient.get<AuditLogListResponse>("/audit-logs", { params });
   return response.data;
 };
 

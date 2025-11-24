@@ -5,7 +5,6 @@ import { createJSONStorage, persist } from "zustand/middleware";
 
 import {
   setAccessTokenProvider,
-  setLogoutHandler,
   setRefreshHandler,
 } from "@/lib/api/token-manager";
 import {
@@ -130,4 +129,4 @@ export const useAuthStore = create<AuthState>()(
 
 setAccessTokenProvider(() => useAuthStore.getState().accessToken);
 setRefreshHandler(() => useAuthStore.getState().refreshSession());
-setLogoutHandler(() => useAuthStore.getState().clearSession());
+// Note: setLogoutHandler is now set in AuthProvider component to have access to router
