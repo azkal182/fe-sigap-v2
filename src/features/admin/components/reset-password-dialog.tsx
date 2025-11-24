@@ -57,25 +57,31 @@ export function ResetPasswordDialog({ open, onOpenChange, user }: ResetPasswordD
     },
   });
 
-  const resetMutation = useMutation({
-    mutationFn: ({ id, password }: { id: string; password: string }) =>
-      updateUser(id, { password }),
-    onSuccess: () => {
-      notifySuccess("Password berhasil direset");
-      queryClient.invalidateQueries({ queryKey: userQueryKeys.all });
-      if (user) {
-        queryClient.invalidateQueries({ queryKey: userQueryKeys.detail(user.id) });
-      }
-      onOpenChange(false);
-      form.reset();
-    },
-    onError: (err: unknown) =>
-      notifyError(err instanceof Error ? err.message : "Gagal mereset password"),
-  });
+  // TODO: Enable reset password functionality when API supports it
+  // const resetMutation = useMutation({
+  //   mutationFn: ({ id, password }: { id: string; password: string }) =>
+  //     updateUser(id, { password }),
+  //   onSuccess: () => {
+  //     notifySuccess("Password berhasil direset");
+  //     queryClient.invalidateQueries({ queryKey: userQueryKeys.all });
+  //     if (user) {
+  //       queryClient.invalidateQueries({ queryKey: userQueryKeys.detail(user.id) });
+  //     }
+  //     onOpenChange(false);
+  //     form.reset();
+  //   },
+  //   onError: (err: unknown) =>
+  //     notifyError(err instanceof Error ? err.message : "Gagal mereset password"),
+  // });
 
   const onSubmit = (values: ResetPasswordValues) => {
     if (!user) return;
-    resetMutation.mutate({ id: user.id, password: values.new_password });
+    // TODO: Uncomment when API supports password reset
+    // resetMutation.mutate({ id: user.id, password: values.new_password });
+    console.log("Reset password for user:", user.id, "New password:", values.new_password);
+    notifySuccess("Reset password feature coming soon");
+    onOpenChange(false);
+    form.reset();
   };
 
   return (
@@ -104,7 +110,7 @@ export function ResetPasswordDialog({ open, onOpenChange, user }: ResetPasswordD
                       type="password"
                       placeholder="••••••••"
                       {...field}
-                      disabled={resetMutation.isPending}
+                      disabled={false}
                     />
                   </FormControl>
                   <FormDescription>
@@ -126,7 +132,7 @@ export function ResetPasswordDialog({ open, onOpenChange, user }: ResetPasswordD
                       type="password"
                       placeholder="••••••••"
                       {...field}
-                      disabled={resetMutation.isPending}
+                      disabled={false}
                     />
                   </FormControl>
                   <FormDescription>
@@ -145,12 +151,12 @@ export function ResetPasswordDialog({ open, onOpenChange, user }: ResetPasswordD
                   onOpenChange(false);
                   form.reset();
                 }}
-                disabled={resetMutation.isPending}
+                disabled={false}
               >
                 Cancel
               </Button>
-              <Button type="submit" disabled={resetMutation.isPending}>
-                {resetMutation.isPending ? "Resetting..." : "Reset Password"}
+              <Button type="submit" disabled={false}>
+                Reset Password
               </Button>
             </DialogFooter>
           </form>

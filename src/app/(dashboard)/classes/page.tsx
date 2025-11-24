@@ -103,88 +103,88 @@ export default function ClassesPage() {
       return "table";
     }
 
-const ViewModeToggle = ({ value, onChange }: { value: ViewMode; onChange: (value: ViewMode) => void }) => (
-  <div className="flex items-center gap-1 rounded-md border bg-muted/40 p-1">
-    {viewModeOptions.map((option) => {
-      const Icon = option.icon;
-      const isActive = value === option.value;
-      return (
-        <Button
-          key={option.value}
-          size="sm"
-          variant={isActive ? "default" : "ghost"}
-          className={isActive ? "" : "text-muted-foreground"}
-          onClick={() => onChange(option.value)}
-        >
-          <Icon className="mr-1 size-4" />
-          {option.label}
-        </Button>
-      );
-    })}
-  </div>
-);
+// const ViewModeToggle = ({ value, onChange }: { value: ViewMode; onChange: (value: ViewMode) => void }) => (
+//   <div className="flex items-center gap-1 rounded-md border bg-muted/40 p-1">
+//     {viewModeOptions.map((option) => {
+//       const Icon = option.icon;
+//       const isActive = value === option.value;
+//       return (
+//         <Button
+//           key={option.value}
+//           size="sm"
+//           variant={isActive ? "default" : "ghost"}
+//           className={isActive ? "" : "text-muted-foreground"}
+//           onClick={() => onChange(option.value)}
+//         >
+//           <Icon className="mr-1 size-4" />
+//           {option.label}
+//         </Button>
+//       );
+//     })}
+//   </div>
+// );
 
-const ClassCard = ({
-  item,
-  onEdit,
-  onDelete,
-}: {
-  item: ClassItem;
-  onEdit: (item: ClassItem) => void;
-  onDelete: (item: ClassItem) => void;
-}) => (
-  <Card className="flex flex-col border-dashed">
-    <CardHeader className="space-y-2">
-      <div className="flex items-start justify-between gap-3">
-        <div className="space-y-1">
-          <CardTitle className="text-xl">{item.name}</CardTitle>
-          <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
-            {item.level && <Badge variant="secondary">{item.level}</Badge>}
-            <span>Dibuat {new Date(item.created_at).toLocaleDateString()}</span>
-          </div>
-        </div>
-        <Badge variant={item.is_active ? "default" : "outline"}>{item.is_active ? "Aktif" : "Nonaktif"}</Badge>
-      </div>
-      {item.description && <CardDescription>{item.description}</CardDescription>}
-    </CardHeader>
-    <CardContent className="space-y-2 text-sm text-muted-foreground">
-      <p>Kapasitas: {item.capacity ?? "-"}</p>
-      <p>Santri: {item.students_count ?? 0}</p>
-      <p>Guru: {item.teachers_count ?? 0}</p>
-      {item.fan_id && (
-        <Link href={`/fans/${item.fan_id}`} className="text-primary">
-          {item.fan_name ?? "Lihat FAN"}
-        </Link>
-      )}
-    </CardContent>
-    <CardFooter className="flex flex-wrap gap-2">
-      <Button variant="outline" size="sm" asChild>
-        <Link href={`/classes/${item.id}`}>Detail</Link>
-      </Button>
-      <Button variant="outline" size="sm" onClick={() => onEdit(item)}>
-        Edit
-      </Button>
-      <Button variant="ghost" size="sm" className="text-destructive" onClick={() => onDelete(item)}>
-        Hapus
-      </Button>
-    </CardFooter>
-  </Card>
-);
+// const ClassCard = ({
+//   item,
+//   onEdit,
+//   onDelete,
+// }: {
+//   item: ClassItem;
+//   onEdit: (item: ClassItem) => void;
+//   onDelete: (item: ClassItem) => void;
+// }) => (
+//   <Card className="flex flex-col border-dashed">
+//     <CardHeader className="space-y-2">
+//       <div className="flex items-start justify-between gap-3">
+//         <div className="space-y-1">
+//           <CardTitle className="text-xl">{item.name}</CardTitle>
+//           <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
+//             {item.level && <Badge variant="secondary">{item.level}</Badge>}
+//             <span>Dibuat {new Date(item.created_at).toLocaleDateString()}</span>
+//           </div>
+//         </div>
+//         <Badge variant={item.is_active ? "default" : "outline"}>{item.is_active ? "Aktif" : "Nonaktif"}</Badge>
+//       </div>
+//       {item.description && <CardDescription>{item.description}</CardDescription>}
+//     </CardHeader>
+//     <CardContent className="space-y-2 text-sm text-muted-foreground">
+//       <p>Kapasitas: {item.capacity ?? "-"}</p>
+//       <p>Santri: {item.students_count ?? 0}</p>
+//       <p>Guru: {item.teachers_count ?? 0}</p>
+//       {item.fan_id && (
+//         <Link href={`/fans/${item.fan_id}`} className="text-primary">
+//           {item.fan_name ?? "Lihat FAN"}
+//         </Link>
+//       )}
+//     </CardContent>
+//     <CardFooter className="flex flex-wrap gap-2">
+//       <Button variant="outline" size="sm" asChild>
+//         <Link href={`/classes/${item.id}`}>Detail</Link>
+//       </Button>
+//       <Button variant="outline" size="sm" onClick={() => onEdit(item)}>
+//         Edit
+//       </Button>
+//       <Button variant="ghost" size="sm" className="text-destructive" onClick={() => onDelete(item)}>
+//         Hapus
+//       </Button>
+//     </CardFooter>
+//   </Card>
+// );
 
-const CardsSkeleton = () => (
-  <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-    {Array.from({ length: 6 }).map((_, index) => (
-      <Card key={index} className="border-dashed">
-        <CardContent className="space-y-3 p-6">
-          <Skeleton className="h-6 w-1/2" />
-          <Skeleton className="h-4 w-1/3" />
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-3/4" />
-        </CardContent>
-      </Card>
-    ))}
-  </div>
-);
+// const CardsSkeleton = () => (
+//   <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+//     {Array.from({ length: 6 }).map((_, index) => (
+//       <Card key={index} className="border-dashed">
+//         <CardContent className="space-y-3 p-6">
+//           <Skeleton className="h-6 w-1/2" />
+//           <Skeleton className="h-4 w-1/3" />
+//           <Skeleton className="h-4 w-full" />
+//           <Skeleton className="h-4 w-3/4" />
+//         </CardContent>
+//       </Card>
+//     ))}
+//   </div>
+// );
     const stored = window.localStorage.getItem("classes:viewMode");
     return stored === "cards" || stored === "table" ? stored : "table";
   });
@@ -204,7 +204,7 @@ const CardsSkeleton = () => (
   };
 
   const shouldLoadClasses = fanFilter !== "all";
-  const { data, isLoading, isFetching, isError, error, refetch } = useClassList(queryParams, {
+  const { data, isLoading, isFetching, refetch } = useClassList(queryParams, {
     enabled: shouldLoadClasses,
   });
   const classes = data?.classes ?? [];

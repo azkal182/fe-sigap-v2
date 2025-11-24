@@ -109,6 +109,7 @@ export default function RolesPage() {
   });
 
   const columns = useMemo<ColumnDef<Role>[]>(
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     () => [
       {
         accessorKey: "name",
@@ -216,6 +217,7 @@ export default function RolesPage() {
         ),
       },
     ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
 

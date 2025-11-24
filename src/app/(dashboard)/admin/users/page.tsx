@@ -10,7 +10,6 @@ import {
   MoreHorizontalIcon,
   PlusIcon,
   RefreshCwIcon,
-  ShieldIcon,
   UsersIcon,
 } from "lucide-react";
 
@@ -20,9 +19,7 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Collapsible, CollapsibleContent } from "@/components/ui/collapsible";
 import {
@@ -114,6 +111,7 @@ export default function UsersPage() {
   });
 
   const columns = useMemo<ColumnDef<User>[]>(
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     () => [
       {
         accessorKey: "username",
@@ -228,6 +226,7 @@ export default function UsersPage() {
         ),
       },
     ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
 

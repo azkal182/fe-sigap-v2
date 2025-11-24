@@ -35,7 +35,7 @@ const userFormSchema = z.object({
   username: z.string().min(3, "Username minimal 3 karakter").max(32, "Username maksimal 32 karakter"),
   name: z.string().min(1, "Nama wajib diisi"),
   password: z.string().min(6, "Password minimal 6 karakter").optional().or(z.literal("")),
-  is_active: z.boolean().default(true),
+  is_active: z.boolean(),
 });
 
 type UserFormValues = z.infer<typeof userFormSchema>;

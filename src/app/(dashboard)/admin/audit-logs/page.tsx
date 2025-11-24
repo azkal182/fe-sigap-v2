@@ -15,10 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
-  CardContent,
-  CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
@@ -67,18 +64,30 @@ export default function AuditLogsPage() {
   const queryParams: AuditLogListParams = {
     page: pagination.pageIndex + 1,
     page_size: pagination.pageSize,
-    search: debouncedSearch || undefined,
     action: actionFilter === "all" ? undefined : actionFilter,
-    resource: resourceFilter === "all" ? undefined : resourceFilter,
+    resource_type: resourceFilter === "all" ? undefined : resourceFilter,
     user_id: debouncedUserFilter || undefined,
     date_from: dateFrom ? format(dateFrom, "yyyy-MM-dd") : undefined,
     date_to: dateTo ? format(dateTo, "yyyy-MM-dd") : undefined,
   };
 
   const { data, isLoading, isFetching, refetch } = useAuditLogList(queryParams);
-  console.log(data);
-  const logs = data?.data?.logs ?? [];
-  const totalRows = data?.pagination?.total ?? 0;
+  
+  // Client-side search filtering (API doesn't support search param)
+  const allLogs = data?.logs ?? [];
+  const logs = debouncedSearch
+    ? allLogs.filter((log) => {
+        const searchLower = debouncedSearch.toLowerCase();
+        return (
+          log.user_name?.toLowerCase().includes(searchLower) ||
+          log.action.toLowerCase().includes(searchLower) ||
+          log.resource_type?.toLowerCase().includes(searchLower) ||
+          log.details?.toLowerCase().includes(searchLower) ||
+          log.ip_address?.toLowerCase().includes(searchLower)
+        );
+      })
+    : allLogs;
+  const totalRows = data?.total ?? 0;
 
   const activeFiltersCount = [
     actionFilter !== "all",
@@ -113,13 +122,13 @@ export default function AuditLogsPage() {
         ),
       },
       {
-        accessorKey: "user",
+        accessorKey: "user_name",
         header: "User",
         cell: ({ row }) => (
           <div className="space-y-1">
-            <p className="font-semibold">{row.original.user?.name || "-"}</p>
-            <p className="text-xs text-muted-foreground">
-              @{row.original.user?.username || "system"}
+            <p className="font-semibold">{row.original.user_name || "System"}</p>
+            <p className="text-xs text-muted-foreground font-mono">
+              ID: {row.original.user_id}
             </p>
           </div>
         ),
@@ -140,11 +149,11 @@ export default function AuditLogsPage() {
         ),
       },
       {
-        accessorKey: "resource",
+        accessorKey: "resource_type",
         header: "Resource",
         cell: ({ row }) => (
           <div className="space-y-1">
-            <p className="font-medium capitalize">{row.original.resource}</p>
+            <p className="font-medium capitalize">{row.original.resource_type || "-"}</p>
             {row.original.resource_id && (
               <p className="text-xs text-muted-foreground font-mono">
                 ID: {row.original.resource_id}
@@ -154,11 +163,11 @@ export default function AuditLogsPage() {
         ),
       },
       {
-        accessorKey: "description",
-        header: "Description",
+        accessorKey: "details",
+        header: "Details",
         cell: ({ row }) => (
           <p className="max-w-md truncate text-sm text-muted-foreground">
-            {row.original.description || "-"}
+            {row.original.details || "-"}
           </p>
         ),
       },

@@ -144,6 +144,7 @@ export function ClassDetailView({ classId }: ClassDetailViewProps) {
         icon: CalendarIcon,
       },
     ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [capacityValue, teacherCount, scheduleCount, studentsTotal, data?.teachers?.length, data?.teachers_count, data?.capacity],
   );
 

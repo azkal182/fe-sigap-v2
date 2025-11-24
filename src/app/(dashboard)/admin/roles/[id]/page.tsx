@@ -7,7 +7,6 @@ import {
   CalendarIcon,
   CheckIcon,
   ShieldIcon,
-  XIcon,
 } from "lucide-react";
 import { use } from "react";
 

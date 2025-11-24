@@ -1,4 +1,4 @@
-import type { UserListParams, RoleListParams, AuditLogListParams } from "../types";
+import type { UserListParams } from "../types";
 
 export const userQueryKeys = {
   all: ["users"] as const,

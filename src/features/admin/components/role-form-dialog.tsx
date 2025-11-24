@@ -34,7 +34,7 @@ import type { Role } from "../types";
 const roleFormSchema = z.object({
   name: z.string().min(1, "Nama role wajib diisi"),
   slug: z.string().min(1, "Slug wajib diisi").regex(/^[a-z0-9-]+$/, "Slug hanya boleh huruf kecil, angka, dan dash"),
-  is_active: z.boolean().default(true),
+  is_active: z.boolean(),
 });
 
 type RoleFormValues = z.infer<typeof roleFormSchema>;

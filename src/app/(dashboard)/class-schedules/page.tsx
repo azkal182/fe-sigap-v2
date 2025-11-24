@@ -8,7 +8,6 @@ import {
   CalendarIcon,
   ChevronDownIcon,
   FilterIcon,
-  LayoutGridIcon,
   MoreHorizontalIcon,
   PlusIcon,
   RefreshCwIcon,
@@ -21,9 +20,7 @@ import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Collapsible, CollapsibleContent } from "@/components/ui/collapsible";
 import {
@@ -53,7 +50,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { notifyError, notifySuccess } from "@/lib/notifications";
-import { useDebounce } from "@/hooks/use-debounce";
+// import { useDebounce } from "@/hooks/use-debounce";
 import { useScheduleList } from "@/features/schedules/hooks/use-schedule-list";
 import { deleteClassSchedule } from "@/features/schedules/api/schedules";
 import { scheduleQueryKeys } from "@/features/schedules/hooks/query-keys";
@@ -96,7 +93,7 @@ export default function SchedulesPage() {
     return stored === "calendar" || stored === "table" ? stored : "table";
   });
 
-  const debouncedSearch = useDebounce(search, 500);
+  // const debouncedSearch = useDebounce(search, 500);
 
   const queryParams: ClassScheduleListParams = {
     page: pagination.pageIndex + 1,
@@ -107,7 +104,7 @@ export default function SchedulesPage() {
   const { data, isLoading, isFetching, refetch } = useScheduleList(queryParams);
   const schedules = data?.schedules ?? [];
   const totalRows = data?.total ?? 0;
-  const totalPages = Math.max(1, Math.ceil((totalRows || 1) / pagination.pageSize));
+  // const totalPages = Math.max(1, Math.ceil((totalRows || 1) / pagination.pageSize));
 
   const invalidateSchedules = () =>
     queryClient.invalidateQueries({ queryKey: scheduleQueryKeys.all });
